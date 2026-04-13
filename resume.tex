@@ -1,0 +1,169 @@
+% !TEX program = xelatex
+\documentclass[11pt, a4paper]{ctexart}
+
+% -------- 宏包引入 --------
+% 适当调大 bottom 边距 (1.8cm)，给底部的彩色带子留出呼吸空间，防止文字撞到底部带子
+\usepackage[left=1.2cm, right=1.2cm, top=1.2cm, bottom=1.8cm]{geometry} 
+\usepackage{tcolorbox}   
+\tcbuselibrary{skins, raster, breakable} 
+\usepackage{graphicx}    
+\usepackage{xcolor}      
+\usepackage{fontawesome5}
+\usepackage{enumitem}    
+\usepackage[hidelinks]{hyperref} 
+\usepackage{fancyhdr} % 【新增】用于自定义每一页的页眉页脚
+\usepackage{tikz}     % 【新增】用于在页脚画绝对定位的彩色带子
+
+% -------- 精调红白蓝配色 --------
+\definecolor{NavyBlue}{RGB}{34, 65, 114}    
+\definecolor{CrimsonRed}{RGB}{180, 35, 40}  
+\definecolor{PureWhite}{RGB}{255, 255, 255} 
+
+% -------- 全局格式与盒子样式设置 --------
+\setlist[itemize]{leftmargin=1.5em, nosep, itemsep=4pt, topsep=4pt} 
+
+% -------- 全局页脚设置 (每一页底部自动生成) --------
+\pagestyle{fancy}
+\fancyhf{} % 清空默认的页眉页脚
+\renewcommand{\headrulewidth}{0pt} % 取消页眉的黑色横线
+\renewcommand{\footrulewidth}{0pt} % 取消页脚的黑色横线
+
+% 自定义页脚内容
+\fancyfoot[C]{
+    \begin{tikzpicture}[remember picture, overlay]
+        % 1. 画底部的深蓝色带子 (从页面左下角开始，宽度为纸张宽度，高度 1.2cm)
+        \fill[NavyBlue] (current page.south west) rectangle ++(\paperwidth, 1.2cm);
+        % 2. 在蓝色带子上方画一条红色的细线 (高度 4pt)，与顶部横幅完美呼应
+        \fill[CrimsonRed] (current page.south west) ++(0, 1.2cm) rectangle ++(\paperwidth, 4pt);
+        % 3. 在蓝色带子正中央写入白色页码
+        \node[text=PureWhite, font=\large\bfseries] at ([yshift=0.6cm]current page.south) {\thepage};
+    \end{tikzpicture}
+}
+
+% 定义统一样式的圆角彩色盒子 (不含跨页属性，专供顶部并排使用)
+\tcbset{
+    sectionbox/.style={
+        enhanced,
+        colback=PureWhite,      
+        colframe=NavyBlue,      
+        coltitle=PureWhite,     
+        colbacktitle=NavyBlue,  
+        fonttitle=\large\bfseries, 
+        arc=2mm,                
+        boxrule=1.2pt,          
+        left=3mm, right=3mm, top=2mm, bottom=2mm, 
+        toptitle=1.5mm, bottomtitle=1.5mm 
+    }
+}
+
+% 定义用于填写经历的命令
+\newcommand{\experience}[4]{
+    \noindent
+    \textbf{#1} \hfill \textbf{#2} \\
+    \textit{#3} \hfill \textcolor{CrimsonRed}{\textbf{#4}} \par
+    \vspace{3pt}
+}
+
+% ==========================================
+%                 正文开始
+% ==========================================
+\begin{document}
+
+% -------- 顶部横幅：个人简历 (出血线裁切法，彻底消灭白边) --------
+\begin{tcolorbox}[
+    enhanced, 
+    colback=NavyBlue, 
+    coltext=PureWhite, 
+    halign=center, 
+    fontupper=\huge\bfseries, 
+    sharp corners,             
+    grow to left by=1.2cm,     
+    grow to right by=1.2cm,    
+    toprule=0pt, leftrule=0pt, rightrule=0pt, bottomrule=4pt, 
+    colframe=CrimsonRed,       
+    top=26mm, bottom=6mm,      
+    before=\vspace*{-3cm}\noindent 
+]
+个 \quad 人 \quad 简 \quad 历
+\end{tcolorbox}
+
+\vspace{0.3cm}
+
+% -------- 顶部两栏结构 --------
+\begin{tcbraster}[raster columns=2, 
+                  raster equal height=rows, 
+                  raster column skip=0.03\textwidth, 
+                  raster force size=false] 
+                  
+    % 左侧盒子：个人信息 & 照片 (占宽 31%)
+    \begin{tcolorbox}[sectionbox, title=个人信息, width=0.31\textwidth]
+        \begin{center}
+            % \includegraphics[width=0.7\linewidth]{your_photo.jpg}
+            \textcolor{lightgray}{\rule{0.7\linewidth}{3.5cm}}
+            
+            \vspace{1.5ex}
+            {\Large \textbf{张 \ 三}} \\
+            \vspace{1ex}
+        \end{center}
+        
+        \textcolor{CrimsonRed}{\faUser} \ 男 \quad 1999.01 \ (25岁) \\[3pt]
+        \textcolor{CrimsonRed}{\faIdCard} \ 中共党员 \quad 应届生 \\[3pt]
+        \textcolor{CrimsonRed}{\faPhone} \ (+86) 138-0000-0000 \\[3pt]
+        \textcolor{CrimsonRed}{\faEnvelope} \ \href{mailto:zhangsan@email.com}{zhangsan@email.com} \\[3pt]
+        \textcolor{CrimsonRed}{\faGithub} \ \href{https://github.com/zhangsan}{github/zhangsan} \\[3pt]
+        \textcolor{CrimsonRed}{\faMapMarker} \ 中国，上海市
+    \end{tcolorbox}% <==== 这里千万不能有空行！
+    % 右侧盒子：教育背景 (占宽 66%)
+    \begin{tcolorbox}[sectionbox, title=教育背景, width=0.66\textwidth]
+        \experience{某某科技大学}{上海}{软件工程 \ 硕士}{2023.09 -- 至今}
+        \begin{itemize}
+            \item \textbf{研究方向:} 人工智能，自然语言处理，大模型微调
+            \item \textbf{荣誉奖项:} 一等学业奖学金 (2023)
+        \end{itemize}
+        
+        \vspace{1.5em}
+        
+        \experience{某某大学}{北京}{计算机科学与技术 \ 本科}{2019.09 -- 2023.06}
+        \begin{itemize}
+            \item \textbf{GPA:} 3.8/4.0 (专业前 5\%)
+            \item \textbf{核心课程:} 数据结构，计算机网络，操作系统，数据库原理
+            \item \textbf{荣誉奖项:} 国家奖学金 (2021)，数学建模国一 (2022)
+        \end{itemize}
+    \end{tcolorbox}
+    
+\end{tcbraster} 
+
+\vspace{1ex}
+
+% -------- 中间板块：实习经历 (带 breakable，允许跨页) --------
+\begin{tcolorbox}[sectionbox, title=实习 / 项目经历, breakable]
+    \experience{某某互联网大厂}{北京}{后端开发实习生 \ 核心业务线}{2023.06 -- 2023.09}
+    \begin{itemize}
+        \item 负责用户增长相关业务的后端接口开发与维护，使用 \textbf{Java (Spring Boot)} 重构了核心抽奖逻辑，提升了代码复用率。
+        \item 针对高并发场景，引入 \textbf{Redis} 缓存与消息队列 \textbf{(Kafka)}，将接口响应时间从 200ms 降低至 50ms，QPS 提升 300\%。
+        \item 编写完善的单元测试，测试覆盖率达到 85\% 以上，期间无任何线上 P 级事故。
+    \end{itemize}
+    
+    \vspace{1.5em}
+    
+    \experience{某某人工智能初创公司}{深圳}{算法工程师实习生}{2022.07 -- 2022.10}
+    \begin{itemize}
+        \item 参与构建垂直领域知识库的问答系统，使用 Python 爬虫获取十万级行业数据并进行清洗处理。
+        \item 基于 HuggingFace 框架，对开源大模型 (如 Llama 2) 进行 LoRA 微调，使专业领域问答准确率提升 15\%。
+        \item 配合前端团队部署模型 API，实现内测版 AI 助手的上线。
+    \end{itemize}
+\end{tcolorbox}
+
+\vspace{1ex}
+
+% -------- 底部板块：专业技能 (带 breakable，允许跨页) --------
+\begin{tcolorbox}[sectionbox, title=专业技能, breakable]
+    \begin{itemize}
+        \item \textbf{编程语言:} 精通 Python, Java；熟悉 C++, JavaScript, Go。
+        \item \textbf{后端框架:} 熟练使用 Spring Boot, Django, Flask, Node.js。
+        \item \textbf{数据库与中间件:} 熟练使用 MySQL, PostgreSQL, Redis；了解 Kafka, Docker。
+        \item \textbf{语言及工具:} 英语 CET-6 (580分)；熟练使用 Git, Linux (Shell), LaTeX。
+    \end{itemize}
+\end{tcolorbox}
+
+\end{document}
